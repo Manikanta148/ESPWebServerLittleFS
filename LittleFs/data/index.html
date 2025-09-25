@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ultrasonic Sensor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; text-align: center; margin: 0px auto; padding-top: 50px;}
+    .container { width: 300px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    h1 { color: #333; }
+    #distance { font-size: 48px; font-weight: bold; color: #007BFF; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Ultrasonic Sensor</h1>
+    <p>Distance:</p>
+    <div id="distance">--</div>
+    <p>cm</p>
+  </div>
+  <script>
+    function fetchData() {
+      fetch('/distance')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('distance').textContent = data;
+        });
+    }
+    setInterval(fetchData, 1000); // Fetch data every second
+  </script>
+</body>
+</html>
